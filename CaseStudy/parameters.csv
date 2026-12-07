@@ -1,0 +1,49 @@
+parameter,value,unit,group,source_status,justification
+T,16,h,plant,legacy Preliminaries v0.1 (synthetic),evaluation horizon
+dt,0.05,h,plant,assumed (synthetic),integration step
+Qbar_safe,1.30,q0,plant,legacy Preliminaries v0.1 (synthetic),downstream safe capacity
+A_p,1.0,q0 h / h0,plant,assumed (synthetic),pond area
+h_max,1.69,h0,plant,assumed (synthetic),= Qbar_safe^2 so clean inlet alone stays safe
+"h_c1,h_c2","1.0,1.4",h0,plant,assumed (synthetic),4D programmed closure band
+tau_heal,2.0,h,plant,assumed (synthetic),self-healing seal time constant
+eta_interf,0.6,-,plant,assumed (synthetic),crew efficiency with concurrent robot
+patrol_time,8,h,plant,assumed (synthetic),"manual patrol, sensing off"
+d0 (legacy),0.60,-,legacy,legacy Preliminaries v0.1 (synthetic),legacy shock
+beta (legacy),0.25,-,legacy,legacy Preliminaries v0.1 (synthetic),legacy aperture ratio
+tau_4D,1.3,h,design,legacy Preliminaries v0.1 (synthetic),4D response time
+r_robot,0.085,1/h,theta_ref,legacy Preliminaries v0.1 (synthetic) (Resilience-II rate reused),robot clearing productivity
+r_manual,0.070,1/h,theta_ref,legacy Preliminaries v0.1 (synthetic) (Resilience-I rate reused),crew clearing productivity
+rbar(theta_ref),0.127,1/h,theta_ref,derived,0.085 + 0.6 x 0.070
+tau_print,3.0,h,theta_ref,assumed (synthetic),print + post-process
+tau_qa,0.5,h,theta_ref,assumed (synthetic),
+tau_install,0.75,h,theta_ref,assumed (synthetic),
+tau_plan,0.25,h,theta_ref,assumed (synthetic),
+phi_print,0.85,-,theta_ref,assumed (synthetic),QA pass probability
+phi_act,0.92,-,theta_ref,assumed (synthetic),4D actuation success
+phi_reg,0.95,-,theta_ref,assumed (synthetic),4D closure reliability
+sigma_cam,0.08,-,iota,assumed (synthetic),camera s.d.
+sigma_forecast,0.10,-,iota,assumed (synthetic),log peak-forecast s.d.
+c_robot,6.0,units/h,theta_ref,legacy Preliminaries v0.1 (synthetic) (III-c0 rate),
+c_manual,7.0,units/h,theta_ref,legacy Preliminaries v0.1 (synthetic) (I rate),
+c_operator,4.0,units/h,theta_ref,assumed (synthetic),
+c_printer,1.0,units/h,theta_ref,assumed (synthetic),
+c_qa,0.5,units/part,theta_ref,assumed (synthetic),
+K_ref,empty,-,theta_ref,Formulation track sec. Instantiation,Q_max(theta_ref)=1
+K0,"3D-b0.10,3D-b0.15,4D-b0.20",-,theta_mod,assumed (synthetic),"module costs 12,15,22 units"
+designs added by learning,"4D-b0.25@8,3D-b0.25@12,4D-b0.30@16 trials",-,learning,assumed (synthetic),cumulative trials to qualify
+"theta_clr r_robot,c_robot","0.120,5.2","1/h,units/h",theta_clr,legacy Preliminaries v0.1 (synthetic) (III-c1 values),improved clearing only
+Theta_cert,"r<=0.15, tau_print>=1, tau_install>=0.3, phi<=0.99, c_robot>=3, beta<=0.30",-,cert,legacy Preliminaries v0.1 (synthetic) (r cap) + assumed,
+alpha,0.05,-,human,assumed (synthetic),risk tolerance default
+tau_H,0.5,h,human,assumed (synthetic),approval latency default
+trust xi,0.5,-,human,assumed (synthetic),
+B (event/programme),140,units,human,assumed (synthetic),frontier budgets 40-160
+ell,8,units/event,human,legacy Preliminaries v0.1 (synthetic) (allocated learning cost),
+C_trial,2,units/trial,learning,assumed (synthetic),
+delta,0.05,-,gate,Formulation Prop. 6 (choice),
+Dbar,1.30,-,gate,"derived: Rbar in [0,1.3]",
+Cbar,1.2 B,units,gate,assumed (synthetic),a-priori cost range
+eps_min,0,-,gate,assumed (synthetic),
+n_gate,"3000 (Hoeffding), 300 (bootstrap)",-,gate,assumed (synthetic),
+I (one-time investment),64,units,economics,assumed (synthetic),12 qualification trials x 2 + 40 allocated capital
+N per Monte Carlo estimate,"200 (events), 100 (frontier)",-,numerics,assumed (synthetic),
+seed,2026,-,numerics,-,

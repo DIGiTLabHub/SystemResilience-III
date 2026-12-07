@@ -1,0 +1,5 @@
+scenario,loss_area_capacity_hours,gain_area_capacity_hours,net_auc_ratio,hours_to_restore_original_capacity,total_cost_units,peak_capacity_ratio
+Resilience-I: conventional clearance,2.5714285799999996,0.0,0.83928571375,8.571428571428571,60.0,1.0
+Resilience-II: adaptive scheduling,2.117647065,0.0,0.8676470584375,7.058823529411764,45.882352941176464,1.0
+Resilience-III: production cycle 0,1.89473685,1.6756907038534612,0.9863096158658413,6.315789473684211,62.89473684210526,1.2494686770422747
+Resilience-III: production cycle 1,1.5,2.4250687040960903,1.0578167940060057,5.0,54.0,1.2499471383705056
