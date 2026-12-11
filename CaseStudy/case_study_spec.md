@@ -1,6 +1,6 @@
 # Case-study specification: human–infrastructure–robotic stormwater-inlet testbed
 
-Version 1.0, 23 November 2026. Extends Preliminaries §4 and instantiates the Formulation track (`formulation_section.tex`, §"Instantiation for the stormwater inlet"). **All parameter values are assumed and synthetic** (see `parameters.csv`). The specification describes a bench-scale laboratory testbed and its simulator `resilience_iii_sim`. It does not describe a field installation.
+Version 1.0, 23 November 2026 (specification written before the paper; the current description is in paper Sections 4.1–4.4 and Supplementary Section S6.1, and old labels are mapped in `README.md`). **All parameter values are assumed and synthetic** (see `parameters.csv`). The specification describes a bench-scale laboratory testbed and its simulator `resilience_iii_sim`. It does not describe a field installation.
 
 ## 1. Purpose and test questions
 
@@ -24,7 +24,7 @@ The case study tests the formal distinction between the three resilience classes
 | Upstream storage | A_p dh/dt = q_in − q_out; overflow above h_max is unserved volume | h, A_p, h_max |
 | Orifice outflow | q_out = (1 − d + β z_eff) √h (normalised by q_0) | q_out |
 | Downstream limit | Isolation valve caps q_down ≤ q_safe = 1.30 q_0 (gate G4) | Q̄_safe |
-| Demand | Inflow hydrograph q_in(t) (one peak in D_train, two peaks in D_hold, no peak in D_lowdem) | q^dem |
+| Demand | Inflow hydrograph q_in(t) (one peak in D_prop, two peaks in D_hold, no peak in D_lowdem) | q^dem |
 
 Certified capacity: Q_{k,t} = min{1 − d + β z, Q̄_safe}. Served demand: S_k = 1 − V_overflow / ∫ q_in dt (volume-weighted, Eq. (served)). Recovery time T^rec is the first time Q ≥ 1 − ε_clear (ε_clear = 0.02), because belief-based clearing stops at a residual blockage below ε_clear. The violation indicator χ_k = 1 if the un-throttled discharge would exceed q_safe at any time, that is, if gate G4 had to act.
 
@@ -38,7 +38,7 @@ Certified capacity: Q_{k,t} = min{1 − d + β z, Q̄_safe}. Served demand: S_k 
 | Additive fabrication station | Prints the selected insert (lognormal duration, mean τ_print × design factor) | One part at a time; up to three reprints after QA failure |
 | AI planner / digital twin | Belief update, short-horizon hydraulic prediction, chance-constrained design filter, MILP schedule | Latency τ_plan; cannot issue approvals |
 
-## 4. Capability state θ and reference capability
+## 4. Production-capacity state θ and reference production capacity
 
 θ = (r̄, τ, c^rate, φ, K, β) with components in `params.Capability`:
 
@@ -104,7 +104,7 @@ G1 no fabrication, installation or actuation without approval; G2 QA on every pr
 
 v^stat = 1{D̂ − 2D̄ε_n > ε_min} · 1{Ĉ + C̄ε_n ≤ B} · 1{χ̂ + ε_n ≤ α}, with declared minimum improvement ε_min = 0.005.
 
-A bootstrap version (percentile bounds at level 1 − δ/3 per factor) is also run, as permitted by the remark after the gate definition. The retention check v^dom requires the candidate to dominate the incumbent componentwise (Assumption 2(iii)). The rollback monitor reverts to the previous certified version if χ = 1 in two of the last three events or R̄ falls below the gate's predicted 5th percentile twice in a row. In addition, every gate re-certifies the deployed capability: if the upper bound on the incumbent's own violation rate on the fresh draws exceeds α, the candidate is rejected and θ rolls back.
+A bootstrap version (percentile bounds at level 1 − δ/3 per factor) is also run, as permitted by the remark after the gate definition. The retention check v^dom requires the candidate to dominate the incumbent componentwise (retention, condition (ii) of paper Section 3.7). The rollback monitor reverts to the previous certified version if χ = 1 in two of the last three events or R̄ falls below the gate's predicted 5th percentile twice in a row. In addition, every gate re-certifies the deployed production capacity: if the upper bound on the incumbent's own violation rate on the fresh draws exceeds α, the candidate is rejected and θ rolls back.
 
 **Closure of the policy class.** Adding designs to K or raising productivities leaves every incumbent policy available. The class is therefore closed under the dominance maps used here, and causal-frontier monotonicity in θ is expected up to Monte Carlo error.
 
@@ -112,10 +112,10 @@ A bootstrap version (percentile bounds at level 1 − δ/3 per factor) is also r
 
 | Set | d_0 | m | Seal damage | Inflow | Use |
 |---|---|---|---|---|---|
-| D_train / D_ops | U(0.40, 0.70) | U(0.85, 1.10) | none | base U(0.35, 0.50), one peak U(0.90, 1.35) at t ∈ [2, 6] h | Operations, proposal |
+| D_prop / D_ops | U(0.40, 0.70) | U(0.85, 1.10) | none | base U(0.35, 0.50), one peak U(0.90, 1.35) at t ∈ [2, 6] h | Operations, proposal |
 | D_hold | U(0.50, 0.85) | U(0.60, 0.95) | 30 %: U(0.05, 0.15) | base U(0.35, 0.55), two peaks U(1.00, 1.50) and U(0.80, 1.30), gap 3–6 h | Frontier, J_k |
 | D_gate | as D_hold | | | | Fresh draws for the gate (offset 100000 + 10000k) |
-| D_lowdem | as D_train | | none | base U(0.20, 0.28), no peak | Prop. 4(c): demand below blocked capacity |
+| D_lowdem | as D_prop | | none | base U(0.20, 0.28), no peak | Prop. 4(c): demand below blocked capacity |
 | D_late | as D_hold | | as D_hold | first peak U(0.90, 1.10) at t ∈ [1.5, 3] h; main surge U(1.20, 1.50) 5–8 h later | Demand > q_0 after the module is ready |
 
 Storage-limited plant variant (scenarios E29–E34 and the served-demand frontiers): h_max = h_0 = 1, so any inflow above the outlet capacity at the reference head overflows. In the default plant h_max = Q̄_safe², so the clean inlet alone passes q_safe at overflow head and capacity above baseline can never add served demand.

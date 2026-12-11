@@ -27,12 +27,12 @@ def panel(set_name, idx, letter, title):
         ax.plot(r['trace']['t'], r['trace']['Q'], color=col, ls=ls, label=lab)
     ax.axhline(1.0, color=C_BASE, lw=0.6, ls=':')
     ax.axhline(1.3, color=C_BASE, lw=0.6, ls='-.')
-    ax.text(15.8, 1.0, 'pre-event baseline', ha='right', va='bottom', fontsize=6, color=C_BASE)
-    ax.text(15.8, 1.3, 'downstream limit', ha='right', va='top', fontsize=6, color=C_BASE)
-    ax.set(xlabel='Time since shock (h)', ylabel='Certified capacity Q / q$_0$', xlim=(0, 16),
-           ylim=(0.0, 1.38))
+    ax.text(0.2, 1.0, 'pre-event baseline', ha='left', va='bottom', fontsize=6, color=C_BASE)
+    ax.text(0.2, 1.3, 'downstream limit', ha='left', va='bottom', fontsize=6, color=C_BASE)
+    ax.set(xlabel='Time since shock (h)', ylabel='Normalized certified capacity $Q$', xlim=(0, 16),
+           ylim=(-0.02, 1.40))
     panel_title(ax, title)
-    ax.legend(loc='lower right', fontsize=6, handlelength=1.6)
+    ax.legend(loc='lower right', fontsize=6, handlelength=1.6, borderaxespad=0.2, labelspacing=0.3)
     return save(fig, f'fig_capacity_panel_{letter}')
 
 
@@ -46,7 +46,8 @@ def panel_c(set_name='hold', idx=7):
         ax.step(Hb[:, 0], Hb[:, 1], where='post', color=col, label=lab)
     ax.set(xlabel='Time since shock (h)', ylabel='Belief entropy H$^b$ (bits)', xlim=(0, 16))
     panel_title(ax, 'Sensing lowers belief entropy within the event')
-    ax.legend(loc='upper right', fontsize=6)
+    ax.set_ylim(top=ax.get_ylim()[1] + 0.3)  # headroom so the legend sits above both traces
+    ax.legend(loc='upper right', fontsize=6, borderaxespad=0.2, handlelength=1.4, labelspacing=0.3)
     return save(fig, 'fig_capacity_panel_c')
 
 

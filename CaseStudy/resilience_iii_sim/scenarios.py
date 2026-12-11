@@ -1,6 +1,6 @@
 """Scenario matrix (event level and programme level). All parameter values are synthetic.
 
-Intended class follows Definition (classes) of the Formulation track; the realised class is
+Intended class follows the level definitions of paper Section 3.6 (Definition S6); the realised class is
 computed from simulation output by classify.py and may differ (e.g. a vetoed design leaves an
 event without augmentation).
 """

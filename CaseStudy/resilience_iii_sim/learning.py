@@ -1,18 +1,20 @@
-"""Cycle-level (k) capability update with the evidence gate of Prop. 6 and rollback.
+"""Cycle-level (k) production-capacity update with the evidence gate (paper Section 3.5;
+Definition S5, Proposition S5) and rollback.
 
 theta_{k+1} = Proj_{Theta_cert}[theta_k + eta_k v_k Delta theta_k], eta_k = 1,
 v_k = v^stat_k * a^gate_k * v^dom_k.
 
 * propose(): SYNTHETIC truth model of what one cycle of bench trials (funded by the learning
-  allocation ell = y^H.C_learn) does to the production capability: learning-curve gains with
+  allocation ell = y^H.C_learn) does to the production capacity: learning-curve gains with
   diminishing returns, qualification of larger designs after enough cumulative trials, and
   (with probability p_bad) a harmful component. It stands in for real experimental learning.
 * gate(): paired trials of incumbent and candidate on FRESH held-out draws from D_hold
   (set 'gate', a new offset each cycle, disjoint from the frontier sample). Hoeffding version:
   v^stat = 1{D^ - 2 Dbar eps_n > eps_min} 1{C^ + Cbar eps_n <= B} 1{chi^ + eps_n <= alpha},
   eps_n = sqrt(ln(3/delta)/(2n)). A bootstrap version at level 1 - delta/3 per factor is also
-  provided (allowed by the remark after Definition (gate)). v^dom enforces retention
-  (Assumption 2(iii)): the candidate must dominate the incumbent componentwise.
+  provided (any one-sided bound may replace Hoeffding's; paper Section 3.5). v^dom enforces
+  retention (condition (ii) of paper Section 3.7; Assumption S2(ii)): the candidate must dominate
+  the incumbent componentwise.
 * rollback monitor: if the isolation valve was needed (chi = 1) in >= 2 of the last 3
   operational events, or realised Rbar falls below the gate's predicted 5th percentile in 2
   consecutive events, theta reverts to the previous certified version.
@@ -198,7 +200,7 @@ def run_program(human, sensing, policy, plant, K=8, seed=2026, learn=True, gate_
                     gres = dict(v=1)
                 g = dict(gres, harm=harm, proposed=1, kind=kind)
                 if gate_on and gres.get('recert_fail', 0) == 1 and len(history) > 1:
-                    # re-certification of the deployed capability failed on fresh held-out
+                    # re-certification of the deployed production capacity failed on fresh held-out
                     # draws: reject the candidate and roll back to the previous certified version
                     history.pop(); th = history[-1]; g['v'] = 0; g['recert_rollback'] = 1
                     recent_chi, below, deployed_pred_q05 = [], 0, None

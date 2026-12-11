@@ -1,4 +1,4 @@
-"""Figure 'fig_economics': cost comparison and amortisation (Prop. 8; synthetic).
+"""Figure 'fig_economics': cost comparison and amortisation (paper Eq. (16); Proposition S7; synthetic).
 a: minimum per-event budget to reach target rho = Rbar on D_hold: Resilience-II C_II(rho) vs the
    gated programme P03 by cycle; above the II ceiling C_II is infinite.
 b: cumulative cost over K events at equal target performance rho = 0.72, including the
@@ -30,19 +30,26 @@ def min_budget(label, rhos):
 def panel_a():
     rhos = np.round(np.arange(0.60, 0.97, 0.01), 2)
     fig, ax = new()
-    ax.plot(rhos, min_budget('II|theta_ref', rhos), color=C_II, lw=1.6, drawstyle='steps-post', label='Resilience-II, C$_{II}(\\rho)$')
+    h_ii, = ax.plot(rhos, min_budget('II|theta_ref', rhos), color=C_II, lw=1.6, drawstyle='steps-post', label='Resilience-II, $C_{II}(\\hat\\rho)$')
     ceiling = float(CII.II_ceiling.iloc[0])
-    ax.axvline(ceiling, color=C_II, ls='--', lw=0.7, label='R-II ceiling (C$_{II}$ = ∞ beyond)')
+    h_ceil = ax.axvline(ceiling, color=C_II, ls='--', lw=0.7, label='Resilience-II ceiling')
     km = KM[KM.scenario == 'P03']
     labs = list(dict.fromkeys(km.label))[1:]
+    h_iii = []
     for lab, c in zip(labs, cycle_colors(len(labs))):
         ks = km[km.label == lab].k.tolist()
-        ax.plot(rhos, min_budget(lab, rhos), color=c, drawstyle='steps-post',
-                label=f'R-III, k = {ks[0]}' + (f'–{ks[-1]}' if len(ks) > 1 else ''))
-    ax.set(xlabel='Target performance $\\hat\\rho$ ($\\bar R$, held-out)', ylabel='Minimum budget per event (cost units)')
+        h, = ax.plot(rhos, min_budget(lab, rhos), color=c, drawstyle='steps-post',
+                     label=f'{ks[0]}' + (f'–{ks[-1]}' if len(ks) > 1 else ''))
+        h_iii.append(h)
+    ax.set(xlabel='Target performance $\\hat\\rho$ ($\\bar R$, held-out)', ylabel='Minimum budget per event\n(cost units)')
     panel_title(ax, 'Above the Resilience-II ceiling, only Resilience-III has a finite cost')
-    ax.legend(loc='center left', bbox_to_anchor=(1.0, 0.5), fontsize=6)
-    ax.set_ylim(35, 170)
+    ax.set_ylim(35, 172)
+    leg1 = ax.legend(handles=[h_ii, h_ceil], loc='upper left', fontsize=6, borderaxespad=0.2,
+                     handlelength=1.6, labelspacing=0.3)
+    ax.add_artist(leg1)
+    ax.legend(handles=h_iii, title='Resilience-III, cycle k', title_fontsize=6, fontsize=6, ncol=3,
+              loc='upper left', bbox_to_anchor=(0.0, 0.80), borderaxespad=0.2, handlelength=1.2,
+              columnspacing=0.8, labelspacing=0.3, alignment='left')
     return save(fig, 'fig_economics_panel_a')
 
 
@@ -60,7 +67,7 @@ def panel_b(rho=0.72):
     cross = K[np.argmax(cIII <= cII)] if (cIII <= cII).any() else None
     if cross is not None:
         ax.axvline(cross, color=C_BASE, lw=0.6, ls=':')
-        ax.text(cross + 8, cII.max() * 0.08, f'realised break-even K = {cross}\nbound K* = {int(r["K_star"])}', fontsize=6)
+        ax.text(cross + 8, cII.max() * 0.08, f'realized break-even K = {cross}\nbound K* = {int(r["K_star"])}', fontsize=6)
     ax.set(xlabel='Number of events K', ylabel='Cumulative cost (cost units)')
     panel_title(ax, f'Equal performance ($\\hat\\rho$ = {rho}): learning amortises')
     ax.legend(loc='upper left', fontsize=6)

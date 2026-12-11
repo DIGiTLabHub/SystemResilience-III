@@ -28,7 +28,7 @@ c_manual,7.0,units/h,theta_ref,legacy Preliminaries v0.1 (synthetic) (I rate),
 c_operator,4.0,units/h,theta_ref,assumed (synthetic),
 c_printer,1.0,units/h,theta_ref,assumed (synthetic),
 c_qa,0.5,units/part,theta_ref,assumed (synthetic),
-K_ref,empty,-,theta_ref,Formulation track sec. Instantiation,Q_max(theta_ref)=1
+K_ref,empty,-,theta_ref,paper Section 4.1; Supplementary Section S5.3,Q_max(theta_ref)=1
 K0,"3D-b0.10,3D-b0.15,4D-b0.20",-,theta_mod,assumed (synthetic),"module costs 12,15,22 units"
 designs added by learning,"4D-b0.25@8,3D-b0.25@12,4D-b0.30@16 trials",-,learning,assumed (synthetic),cumulative trials to qualify
 "theta_clr r_robot,c_robot","0.120,5.2","1/h,units/h",theta_clr,legacy Preliminaries v0.1 (synthetic) (III-c1 values),improved clearing only
@@ -39,11 +39,11 @@ trust xi,0.5,-,human,assumed (synthetic),
 B (event/programme),140,units,human,assumed (synthetic),frontier budgets 40-160
 ell,8,units/event,human,legacy Preliminaries v0.1 (synthetic) (allocated learning cost),
 C_trial,2,units/trial,learning,assumed (synthetic),
-delta,0.05,-,gate,Formulation Prop. 6 (choice),
+delta,0.05,-,gate,paper Section 4.3 (choice),
 Dbar,1.30,-,gate,"derived: Rbar in [0,1.3]",
 Cbar,1.2 B,units,gate,assumed (synthetic),a-priori cost range
-eps_min,0,-,gate,assumed (synthetic),
-n_gate,"3000 (Hoeffding), 300 (bootstrap)",-,gate,assumed (synthetic),
+eps_min,0.005,-,gate,assumed (synthetic),declared minimum improvement
+n_gate,"3000 / 10000 (Hoeffding), 20000 with delta/8 (Hoeffding, joint), 300 (bootstrap)",-,gate,assumed (synthetic),
 I (one-time investment),64,units,economics,assumed (synthetic),12 qualification trials x 2 + 40 allocated capital
 N per Monte Carlo estimate,"200 (events), 100 (frontier)",-,numerics,assumed (synthetic),
 seed,2026,-,numerics,-,

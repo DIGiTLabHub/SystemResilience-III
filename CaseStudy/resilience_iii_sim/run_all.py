@@ -1,7 +1,7 @@
 """Run every stage of the case study and write CSV results to ../results.
 
 Usage:  python -m resilience_iii_sim.run_all <stage> [<stage> ...]
-Stages: legacy events programmes frontiers J human economics (or 'all').
+Stages: highdem opgap legacy events programmes frontiers J human economics joint (or 'all').
 All outputs are SYNTHETIC simulation results.
 """
 from __future__ import annotations
@@ -155,10 +155,17 @@ def stage_programmes(reps=3):
         parts.append(_prog_task((sc, 0)))
     cyc = pd.concat(parts, ignore_index=True)
     cyc.to_csv(RES / 'programme_cycles.csv', index=False)
+    write_programme_summary(cyc)
+    log(f'programmes: {len(cyc)} cycle rows')
+
+
+def write_programme_summary(cyc):
+    """Classify every programme replicate and write programme_summary.csv."""
     rows = []
     for sc in PROGRAMME_SCENARIOS:
         for rep, g in cyc[cyc.scenario == sc['id']].groupby('replicate'):
-            cl = classify_program(g, POL[sc['policy']].planner == 'milp' or sc['sensing'].enabled)
+            cl = classify_program(g, POL[sc['policy']].planner == 'milp' or sc['sensing'].enabled,
+                                  gated=sc['kw'].get('gate_on', True))
             rows.append(dict(id=sc['id'], name=sc['name'], intended_class=sc['intended_class'],
                              replicate=rep, final_version=int(g['version'].iloc[-1]),
                              final_library=g['library'].iloc[-1], final_r_robot=g['r_robot'].iloc[-1],
@@ -167,7 +174,6 @@ def stage_programmes(reps=3):
                              chi_events=int(g['chi'].sum()), mean_Rbar=g['Rbar'].mean(),
                              mean_C=g['C'].mean(), **cl))
     pd.DataFrame(rows).to_csv(RES / 'programme_summary.csv', index=False)
-    log(f'programmes: {len(cyc)} cycle rows')
 
 
 def _front_task(args):
@@ -285,7 +291,7 @@ def stage_human():
 
 
 def stage_economics():
-    """C_II(rho) from the theta_ref frontier and break-even K* (Prop. 8) for the P03 programme."""
+    """C_II(rho) from the theta_ref frontier and break-even K* (paper Eq. (16); Proposition S7) for the P03 programme."""
     V = pd.read_csv(RES / 'frontier_V.csv'); km = pd.read_csv(RES / 'frontier_k_map.csv')
     V = V[V.objective == 'Rbar']
     II = V[V.label == 'II|theta_ref'].sort_values('B')
@@ -332,7 +338,7 @@ def _front_task_plant(args):
 
 
 def stage_highdem():
-    """Frontiers and event scenarios E29-E31 on the storage-limited plant (h_max = h0)."""
+    """Frontiers on the storage-limited plant (h_max = h0); E29-E34 run in stage_events."""
     from .scenarios import P_HD
     hum0 = Human(B=100, C_learn=0.0)
     tasks = [(f'{lab}|{tag}', th, bool(th.library), B, hum0, N_FRONT, st, P_HD)
@@ -354,8 +360,21 @@ def stage_opgap():
     f()
 
 
+
+def stage_joint():
+    """P12 repeated with delta_k = delta/8 per gate decision, so that the gate guarantee holds jointly
+    over the eight decisions at 1 - delta = 0.95 (union bound), with n = 20000 held-out trials per gate."""
+    sc = dict([s for s in PROGRAMME_SCENARIOS if s['id'] == 'P12'][0])
+    sc['kw'] = dict(sc['kw'], n_gate=20000, delta=0.05 / 8)
+    sc['id'] = 'P12joint'
+    log('programme P12joint (parallel gate, joint confidence) ...')
+    cyc = _prog_task((sc, 0))
+    cyc.to_csv(RES / 'programme_cycles_P12_joint.csv', index=False)
+    log('joint-confidence programme done')
+
+
 STAGES = dict(highdem=stage_highdem, opgap=stage_opgap, legacy=stage_legacy, events=stage_events, programmes=stage_programmes,
-              frontiers=stage_frontiers, J=stage_J, human=stage_human, economics=stage_economics)
+              frontiers=stage_frontiers, J=stage_J, human=stage_human, economics=stage_economics, joint=stage_joint)
 
 if __name__ == '__main__':
     args = sys.argv[1:] or ['all']

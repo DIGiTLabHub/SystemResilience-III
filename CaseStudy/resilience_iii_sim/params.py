@@ -1,6 +1,7 @@
 """Parameter containers. ALL numerical values are assumed/synthetic (see results/parameters.csv).
 
-Notation (Formulation track): theta_k = (rbar, tau, c^rate, phi, K, beta) capability state;
+Notation (paper Section 3; Supplementary Tables S1-S2): theta_k = (rbar, nu, c^rate, phi, K, beta)
+production-capacity state (latencies nu are named tau_* in the code);
 y^H = (a, alpha, B, kappa, f) human decision vector; iota information structure (Sensing);
 x_{k,t} = (d, z, h, ...) plant state; w disturbance; D disturbance distribution.
 """
@@ -40,7 +41,7 @@ class Design:
 
 @dataclass(frozen=True)
 class Capability:
-    """theta_k: verified production capability carried across cycles."""
+    """theta_k: verified production capacity carried across cycles (code name: Capability)."""
     r_robot: float = 0.085     # robotic clearing productivity, blocked fraction / h (legacy II rate)
     r_manual: float = 0.070    # crew clearing productivity (legacy I rate)
     tau_print: float = 3.0     # h, mean print + post-process duration (factor 1)
@@ -79,7 +80,7 @@ class Capability:
         return min(1.0 + self.beta_max, q_safe)
 
     def dominates(self, other: 'Capability', tol: float = 1e-12) -> bool:
-        """Componentwise sufficient condition for other <= self in the capability order."""
+        """Componentwise sufficient condition for other <= self in the capacity order."""
         lib_ok = set(d.name for d in other.library) <= set(d.name for d in self.library)
         return (lib_ok and self.r_robot >= other.r_robot - tol and self.r_manual >= other.r_manual - tol
                 and self.tau_print <= other.tau_print + tol and self.tau_install <= other.tau_install + tol
@@ -103,7 +104,7 @@ D4_30 = Design('4D-b0.30', '4D', 0.30, 28.0, 1.2, 0.90, 1.3, 0.45)   # = q_safe 
 D3_25 = Design('3D-b0.25', '3D', 0.25, 18.0, 1.0, 0.98, 0.0, 0.40)
 ALL_DESIGNS = {d.name: d for d in (D3_10, D3_15, D4_20, D4_25, D4_30, D3_25)}
 
-# theta_ref: system as designed; empty qualified library -> Q_max(theta_ref) = 1 (Assumption 1).
+# theta_ref: system as designed; empty qualified library -> Q_max(theta_ref) = 1 (baseline cap, paper Eq. (14); Assumption S1).
 THETA_REF = Capability(library=())
 K0 = (D3_10, D3_15, D4_20)
 # Factorial capabilities (synthetic): module only / improved clearing only / both.
@@ -130,7 +131,7 @@ class Human:
 
     a <- approval (veto with probability p_veto); alpha risk tolerance; B per-event budget;
     kappa <- design_override; f <- f_override (fallback policy). trust xi and tau_H shape the
-    timing of a. C_learn is the learning allocation ell of Prop. 8. approve_theta is a^gate_k.
+    timing of a. C_learn is the learning allocation ell (paper Section 3.7; Proposition S7). approve_theta is a^gate_k.
     """
     alpha: float = 0.05
     tau_H: float = 0.5         # h, mean approval latency at neutral trust

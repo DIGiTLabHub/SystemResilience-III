@@ -110,7 +110,7 @@ def test_budget_respected(runs):
 
 
 def test_reference_capability_never_exceeds_baseline(runs):
-    """Prop. 4(a): with theta_ref (empty library) G = 0 and Rbar <= 1."""
+    """Augmentation requirement (Proposition S4(a)): with theta_ref (empty library) G = 0 and Rbar <= 1."""
     for r in runs:
         if not r['theta'].library:
             assert r['G'] == 0.0 and r['Rbar'] <= 1.0 + 1e-12 and r['peak_Q'] <= 1.0 + 1e-12
@@ -122,7 +122,7 @@ def test_metric_identity(runs):
 
 
 def test_low_demand_no_served_gain_from_augmentation():
-    """Prop. 4(c) analogue: demand below blocked capacity -> S = 1 with or without the module."""
+    """Proposition S4(c) analogue: demand below blocked capacity -> S = 1 with or without the module."""
     for w in sample_set('lowdem', 20):
         a = run_event(THETA_REF, Human(B=140), Sensing(), II, P, w)
         b = run_event(THETA_AUG, Human(B=140), Sensing(), III, P, w)

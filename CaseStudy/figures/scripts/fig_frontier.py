@@ -30,21 +30,22 @@ def programme_panel(scen, letter, title, cmap):
     km = KM[KM.scenario == scen]
     labs = list(dict.fromkeys(km.label))
     cols = cycle_colors(len(labs), cmap)
-    curve(ax, 'II|theta_ref', C_II, 'Resilience-II ($\\theta_{ref}$, all k)', lw=1.6)
+    curve(ax, 'II|theta_ref', C_II, 'Resilience-II', lw=1.6)
     for lab, c in zip(labs[1:], cols[1:]):
         ks = km[km.label == lab].k.tolist()
         kk = f'k = {ks[0]}' if len(ks) == 1 else f'k = {ks[0]}–{ks[-1]}'
-        curve(ax, lab, c, f'{kk} ({lab.split("|")[1]})')
+        curve(ax, lab, c, kk)
     ax.axhline(1.0, color=C_BASE, lw=0.6, ls=':')
     ax.set(xlabel='Budget B per event (cost units)', ylabel='Frontier V$_k$(B; D$_{hold}$), $\\rho=\\bar R$')
     panel_title(ax, title)
-    ax.legend(loc='center left', bbox_to_anchor=(1.0, 0.5), fontsize=6)
+    ax.legend(loc='lower right', fontsize=6, ncol=2, borderaxespad=0.2, handlelength=1.4,
+              columnspacing=0.8, labelspacing=0.3)
     return save(fig, f'fig_frontier_panel_{letter}')
 
 
 def factorial_panel():
     fig, ax = new()
-    for lab, c, n in [('II|theta_ref', C_II, '$\\theta_{ref}$ (Resilience-II)'),
+    for lab, c, n in [('II|theta_ref', C_II, '$\\boldsymbol{\\theta}_{ref}$ (Resilience-II)'),
                       ('F|module_only', C_MOD, 'module only'), ('F|clearing_only', C_CLR, 'clearing only'),
                       ('F|both', C_BOTH, 'module + clearing')]:
         curve(ax, lab, c, n)
@@ -67,10 +68,11 @@ def demand_panel():
         for lab, c in [('II|theta_ref', C_II), ('F|module_only', C_MOD)]:
             curve(ax, f'{lab}|{tag}', c, None, obj='S', df=df, ls=ls, band=(tag == 'late'))
         ax.plot([], [], color=C_BASE, ls=ls, label=nm)
-    ax.plot([], [], color=C_II, label='$\\theta_{ref}$'); ax.plot([], [], color=C_MOD, label='module only')
+    ax.plot([], [], color=C_II, label='$\\boldsymbol{\\theta}_{ref}$'); ax.plot([], [], color=C_MOD, label='module only')
     ax.set(xlabel='Budget B per event (cost units)', ylabel='Served-demand frontier, $\\rho$ = S')
     panel_title(ax, 'Served-demand gain from augmentation is small and needs a delayed surge')
-    ax.legend(loc='center left', bbox_to_anchor=(1.0, 0.5), fontsize=6)
+    ax.legend(loc='upper center', bbox_to_anchor=(0.5, 0.965), fontsize=6, ncol=2, borderaxespad=0.2,
+              handlelength=1.8, columnspacing=1.0, labelspacing=0.3)
     return save(fig, 'fig_frontier_panel_d')
 
 

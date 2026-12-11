@@ -1,11 +1,12 @@
 """Safe resilience-resource frontier V_k(B; D) and clairvoyant approximation Vbar.
 
 V(B;D|theta) = max over the declared policy class of E_D[rho] s.t. E_D[C] <= B, with the
-chance constraint applied per event (gate G3) and G1-G5 enforced by construction. rho is Rbar
+chance constraint applied per decision (gate G3; a posteriori every reported frontier policy
+has a violation rate <= 0.02) and G1-G5 enforced by construction. rho is Rbar
 (default) or S. The policy class: {manual, robot, robot+manual} x {no fabrication, fabrication
 with chance-constrained MILP design choice}. D_hold is never used for learning; the gate uses
 disjoint fresh draws.
-Closure (Formulation, after Prop. 7): the class is closed under the dominance maps used here
+Closure (condition (iii) of paper Section 3.7; Assumption S2(iii)): the class is closed under the dominance maps used here
 (adding designs to K or raising productivities leaves every incumbent policy available), so
 causal-frontier monotonicity in theta is expected up to Monte Carlo error.
 """

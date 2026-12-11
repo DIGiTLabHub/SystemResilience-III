@@ -3,8 +3,8 @@
 * Belief b_{k,t} over the debris-blocked fraction on a discrete grid (Bayes update B_iota with a
   Gaussian camera likelihood; prediction step shifts mass by commanded clearing and blurs it for
   the unknown clearability multiplier: process-noise s.d. 0.5 x shift + 0.01).
-* H^b: Shannon entropy (bits) of the discretised belief. PROVISIONAL entropy metric pending the
-  Entropy track.
+* H^b: Shannon entropy (bits) of the discretised belief, recorded as a diagnostic; the paper does
+  not use it.
 * Short-horizon hydraulic prediction: P(q_down > q_safe | b) for a candidate design.
 """
 from __future__ import annotations

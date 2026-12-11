@@ -1,9 +1,9 @@
 # Scenario matrix of resilience levels
 
-Companion to `case_study_spec.md`; machine-readable version in `scenarios.csv`. All values are synthetic. The intended class follows Definition (classes) of the Formulation track. The realised class is computed from simulation output by `classify.py`:
+Companion to `case_study_spec.md`; machine-readable version in `scenarios.csv`. All values are synthetic. The intended class follows the level definitions of paper Section 3.6 (Definition S6). The realised class is computed from simulation output by `classify.py`:
 
 * **AUG** (augmentation realised): at least one event in which a QA-passed, approved insert was triggered under the chance constraint and G_k > 0.
-* **CAP** (capability change): θ strictly dominates θ_ref (θ_ref ≺ θ). Such a θ must have been admitted by the gate.
+* **CAP** (production-capacity change): θ strictly dominates θ_ref (θ_ref ≺ θ). Such a θ must have been admitted by the gate.
 * **REC** (recursion, programmes only): an update accepted at some cycle k ≥ 1, so that θ_k ≺ θ_{k+1}. Qualification of K_0 accepted at k = 0 (θ_ref ≺ θ_1) is augmentation, not recursion.
 * **ADAPT**: belief-based sensing, optimised scheduling or prior learning with θ fixed.
 
@@ -52,11 +52,11 @@ Event scenarios E26–E34 are evaluated on one set each (n = 200).
 | P02 | Hoeffding gate, n = 3000 fresh D_hold draws per cycle | Prop. 6 | III | Exact Prop. 6 gate at a moderate n |
 | P12 | Hoeffding gate, n = 10000 per cycle (1 replicate) | Prop. 6 | III | Exact Prop. 6 gate at large n |
 | P03 | Bootstrap gate, level 1 − δ/3 per factor, n = 300 | bootstrap | III | Bench-feasible sample size |
-| P04 | No gate (accept all) | off | III (ungated) | Negative control: violates Def. (classes)(b) |
+| P04 | No gate (accept all) | off | none (ungated control) | Negative control: violates Def. (classes)(b) |
 | P05 | Qualification only (ℓ = 0) | bootstrap | III (augmentation, no recursion) | Separates augmentation from recursion |
 | P06 | Proposals without true effect | bootstrap | III (augmentation only expected) | No validated learning |
 | P07 | Harmful proposals, gate on | bootstrap | III | Gate rejects regressions |
-| P08 | Harmful proposals, gate off | off | III (ungated) | Regression without the gate |
+| P08 | Harmful proposals, gate off | off | none (ungated control) | Regression without the gate |
 | P09 | Defect develops in service after an accepted update (k ≥ 3); operation on D_hold from k = 4 | bootstrap + rollback monitor | III | Rollback |
 | P10 | 3D-only library programme | bootstrap | III | 3D vs 4D at programme level |
 | P11 | Engineer withholds update approval (a^gate = 0) | bootstrap | III attempted → realised II | Human gate approval |
