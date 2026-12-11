@@ -49,6 +49,7 @@ It is tested as a **held-out shift of the safe resilience–resource frontier**,
 | [`supplementary/Resilience-III_Supplementary_Information.pdf`](supplementary/Resilience-III_Supplementary_Information.pdf) | Supplementary Information (typeset PDF, reference version) |
 | [`supplementary/supplementary.md`](supplementary/supplementary.md) | The same Supplementary Information as Markdown, with equations rendered by GitHub |
 | [`figures/`](figures/) | Figure 1 of the paper (PDF; PNG preview) |
+| [`literature/reviewed_publications.csv`](literature/reviewed_publications.csv) | The 355 publications examined in the literature review: authors, year, title, venue, DOI, review track, theme and relation to Resilience-III |
 
 ## Running the case study
 
